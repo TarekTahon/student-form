@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تسجيل بيانات الطلاب - إرسال للإيميل</title>
+    <style>
+        :root { --primary: #4a90e2; --success: #2ecc71; --error: #e74c3c; }
+        body { background: #f4f7f6; font-family: 'Segoe UI', Tahoma, sans-serif; padding: 20px; direction: rtl; }
+        .container { max-width: 800px; margin: auto; }
+        .card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; text-align: center; }
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .input-group { display: flex; flex-direction: column; }
+        label { font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        input, select { padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; }
+        .full-width { grid-column: span 2; }
+        button { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 16px; margin-top: 20px; transition: 0.3s; width: 100%; }
+        button:hover { background: #357abd; }
+        .error-hint { color: var(--error); font-size: 11px; display: none; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>📝 نموذج تسجيل بيانات الطالب</h2>
+        <!-- توجيه البيانات للإيميل الخاص بك عبر خدمة Formspree -->
+        <form action="https://formspree.io" method="POST" id="studentForm" class="grid-form">
+            
+            <div class="input-group full-width">
+                <label>اسم الطالب (رباعي بالعربي)</label>
+                <input type="text" name="الاسم الكامل" id="name" required>
+                <span id="nameErr" class="error-hint">يرجى إدخال اسم رباعي صحيح بالعربي.</span>
+            </div>
+
+            <div class="input-group">
+                <label>الرقم القومي (14 رقم)</label>
+                <input type="text" name="الرقم القومي" id="nid" maxlength="14" required>
+                <span id="nidErr" class="error-hint">يجب إدخال 14 رقم إنجليزي.</span>
+            </div>
+
+            <div class="input-group">
+                <label>رقم تليفون الطالب</label>
+                <input type="text" name="رقم التليفون" id="phone" required>
+            </div>
+
+            <div class="input-group">
+                <label>النوع</label>
+                <select name="النوع" required>
+                    <option value="">اختر</option>
+                    <option>ذكر</option>
+                    <option>أنثى</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>المرحلة التعليمية</label>
+                <select name="المرحلة" required>
+                    <option value="">اختر</option>
+                    <option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>الفصل</label>
+                <select name="الفصل" required>
+                    <option value="">اختر</option>
+                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>حالة الطالب</label>
+                <select name="الحالة" required>
+                    <option value="">اختر</option>
+                    <option>مستجد</option><option>منقول</option><option>باقي</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>الجنسية</label>
+                <select name="الجنسية" required>
+                    <option value="مصري">مصري</option>
+                    <option value="غير مصري">غير مصري</option>
+                </select>
+            </div>
+
+            <div class="input-group full-width">
+                <label>العنوان بالتفصيل</label>
+                <input type="text" name="العنوان" required>
+            </div>
+
+            <button type="submit">إرسال البيانات وتسجيل الطالب</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById('studentForm').onsubmit = function(e) {
+    const nameVal = document.getElementById('name').value.trim();
+    const nidVal = document.getElementById('nid').value.trim();
+    
+    const nameRegex = /^[\u0600-\u06FF\s]{12,}$/;
+    const nidRegex = /^[0-9]{14}$/;
+
+    let isValid = true;
+
+    if (!nameRegex.test(nameVal) || nameVal.split(' ').filter(i => i !== "").length < 4) {
+        document.getElementById('nameErr').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('nameErr').style.display = 'none';
+    }
+
+    if (!nidRegex.test(nidVal)) {
+        document.getElementById('nidErr').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('nidErr').style.display = 'none';
+    }
+
+    if (!isValid) {
+        e.preventDefault(); // منع الإرسال إذا كانت البيانات خاطئة
+    }
+};
+</script>
+
+</body>
+</html>
